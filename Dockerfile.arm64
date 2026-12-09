@@ -1,9 +1,9 @@
 FROM docker.io/alpine:3.24 AS fetcher
 LABEL maintainer="Dalton Hubble <dghubble@gmail.com>"
 
-ARG KUBELET=v1.37.3
+ARG KUBELET=v1.37.4
 ARG ARCH=arm64
-ARG SHA=25e3576d5f406895b268fedbafb6cdc5409e5a92c136d2ac403603833183866ccc841b9656a69f65e2c813d66f21aa1454bbdf4cc7dbc067fa9d96bf91053d97
+ARG SHA=8bdf82de0af6e4b252057460a9f43df4251a674990b5a2259b7327136bf56ffda8034182981cf5ba9e7654e61b64b528cd1ed590b5a0b1d0ac762611c9f26895
 
 RUN apk add curl && \
   curl -L https://dl.k8s.io/${KUBELET}/kubernetes-node-linux-${ARCH}.tar.gz -o node.tar.gz && \
